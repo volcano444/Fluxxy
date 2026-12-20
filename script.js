@@ -1,5 +1,5 @@
 /* ============================================================
-   Fluxxxy Portfolio — script.js (with gesture detection)
+   Fluxxy Portfolio — script.js
 ============================================================ */
 document.addEventListener("DOMContentLoaded", () => {
   initReveal();
@@ -7,6 +7,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initImageFallback();
   initTerminal();
   initLightbox();
+  initPhotoMode();
 });
 
 /* ---------- Reveal ---------- */
@@ -75,7 +76,7 @@ function initTerminal() {
 
   /* ---------- Helpers ---------- */
   const updatePrompt = () => {
-    promptEl.textContent = `fluxxxy@portfolio:${currentDir}$`;
+    promptEl.textContent = `fluxxy@portfolio:${currentDir}$`;
   };
 
   const append = (text, cls = "terminal__line--out") => {
@@ -90,13 +91,13 @@ function initTerminal() {
   const appendCmd = (cmd) => {
     const line = document.createElement("div");
     line.className = "terminal__line terminal__line--cmd";
-    line.textContent = `fluxxxy@portfolio:${currentDir}$ ${cmd}`;
+    line.textContent = `fluxxy@portfolio:${currentDir}$ ${cmd}`;
     body.appendChild(line);
     body.scrollTop = body.scrollHeight;
   };
 
   const showBanner = () => {
-    append("Fluxxxy Terminal · v1.3", "terminal__line--info");
+    append("Fluxxy Terminal · v1.5", "terminal__line--info");
     append("──────────────────────────────────────", "terminal__line--dim");
     append('Welcome. Type "help" to see available commands.', "terminal__line--out");
     appendEmpty();
@@ -105,21 +106,21 @@ function initTerminal() {
   /* ---------- Filesystem ---------- */
   const fileSystem = {
     "~": [
-      { perms: "drwxr-xr-x", links: "2", owner: "fluxxxy", group: "fluxxxy", size: "4096", date: "Dec 20 12:00", name: "contact-me" },
-      { perms: "drwxr-xr-x", links: "2", owner: "fluxxxy", group: "fluxxxy", size: "4096", date: "Dec 20 12:00", name: "FLUXXINT" },
-      { perms: "drwxr-xr-x", links: "2", owner: "fluxxxy", group: "fluxxxy", size: "4096", date: "Dec 20 12:00", name: "my-device" },
-      { perms: "-rwxr-xr-x", links: "1", owner: "fluxxxy", group: "fluxxxy", size: " 512", date: "Dec 20 12:00", name: "close-cam" },
-      { perms: "-rwxr-xr-x", links: "1", owner: "fluxxxy", group: "fluxxxy", size: " 512", date: "Dec 20 12:00", name: "number-checker" },
-      { perms: "-rwxr-xr-x", links: "1", owner: "fluxxxy", group: "fluxxxy", size: " 512", date: "Dec 20 12:00", name: "open-cam" },
+      { perms: "drwxr-xr-x", links: "2", owner: "fluxxy", group: "fluxxy", size: "4096", date: "Dec 20 12:00", name: "contact-me" },
+      { perms: "drwxr-xr-x", links: "2", owner: "fluxxy", group: "fluxxy", size: "4096", date: "Dec 20 12:00", name: "FLUXXINT" },
+      { perms: "drwxr-xr-x", links: "2", owner: "fluxxy", group: "fluxxy", size: "4096", date: "Dec 20 12:00", name: "my-device" },
+      { perms: "-rwxr-xr-x", links: "1", owner: "fluxxy", group: "fluxxy", size: " 512", date: "Dec 20 12:00", name: "close-cam" },
+      { perms: "-rwxr-xr-x", links: "1", owner: "fluxxy", group: "fluxxy", size: " 512", date: "Dec 20 12:00", name: "number-checker" },
+      { perms: "-rwxr-xr-x", links: "1", owner: "fluxxy", group: "fluxxy", size: " 512", date: "Dec 20 12:00", name: "open-cam" },
     ],
     "~/contact-me": [
-      { perms: "-rw-r--r--", links: "1", owner: "fluxxxy", group: "fluxxxy", size: " 142", date: "Dec 20 12:00", name: "info.txt" },
+      { perms: "-rw-r--r--", links: "1", owner: "fluxxy", group: "fluxxy", size: " 142", date: "Dec 20 12:00", name: "info.txt" },
     ],
     "~/FLUXXINT": [
-      { perms: "-rw-r--r--", links: "1", owner: "fluxxxy", group: "fluxxxy", size: " 512", date: "Dec 20 12:00", name: "README.md" },
+      { perms: "-rw-r--r--", links: "1", owner: "fluxxy", group: "fluxxy", size: " 512", date: "Dec 20 12:00", name: "README.md" },
     ],
     "~/my-device": [
-      { perms: "-rw-r--r--", links: "1", owner: "fluxxxy", group: "fluxxxy", size: "dynamic", date: "Dec 20 12:00", name: "system.info" },
+      { perms: "-rw-r--r--", links: "1", owner: "fluxxy", group: "fluxxy", size: "dynamic", date: "Dec 20 12:00", name: "system.info" },
     ],
   };
 
@@ -139,7 +140,7 @@ function initTerminal() {
       "  whoami             who am I",
       "  date               current date",
       "  echo <text>        print text",
-      "  open-cam           open live camera + gesture detection",
+      "  open-cam           open live camera + gestures + photo mode",
       "  close-cam          close camera preview",
       "  nc <number>        validate phone number (alias: number-checker)",
       "  clear              clear terminal",
@@ -158,8 +159,8 @@ function initTerminal() {
     }
   };
 
-  const cmdPwd = () => append(`/home/fluxxxy${currentDir.slice(1)}`, "terminal__line--out");
-  const cmdWhoami = () => append("Fluxxxy", "terminal__line--out");
+  const cmdPwd = () => append(`/home/fluxxy${currentDir.slice(1)}`, "terminal__line--out");
+  const cmdWhoami = () => append("Fluxxy", "terminal__line--out");
   const cmdDate = () => append(new Date().toString(), "terminal__line--out");
 
   const cmdClear = () => {
@@ -178,7 +179,8 @@ function initTerminal() {
     append(`IP Address   : ${info.ip}`, "terminal__line--out");
     append(`Device       : ${info.device}`, "terminal__line--out");
     append(`Battery      : ${info.battery}`, "terminal__line--out");
-    append(`Storage      : ${info.storage}`, "terminal__line--out");
+    append(`Browser Stg  : ${info.storage}`, "terminal__line--out");
+    if (info.memory) append(`Hardware     : ${info.memory}`, "terminal__line--out");
     append("──────────────────────────────────────", "terminal__line--dim");
     appendEmpty();
   };
@@ -202,11 +204,34 @@ function initTerminal() {
     appendEmpty();
     append("[ contact-me ]", "terminal__line--info");
     append("──────────────────────────────────────", "terminal__line--dim");
-    append("Email    : hello@fluxxxy.dev", "terminal__line--out");
-    append("GitHub   : github.com/volcano444", "terminal__line--out");
-    append("Telegram : t.me/+hnw_je21UYI4Y2Q9", "terminal__line--out");
+
+    const waLine = document.createElement("div");
+    waLine.className = "terminal__line terminal__line--out";
+    waLine.innerHTML =
+      'WhatsApp : <a href="whatsapp.com/channel/120363123456789012" ' +
+      'target="_blank" rel="noopener">' +
+      "whatsapp.com/channel/0029VbDsPB4C1FuJcFjbgV1t</a>";
+    body.appendChild(waLine);
+
+    const ghLine = document.createElement("div");
+    ghLine.className = "terminal__line terminal__line--out";
+    ghLine.innerHTML =
+      'GitHub   : <a href="https://github.com/volcano444" ' +
+      'target="_blank" rel="noopener">' +
+      "github.com/volcano444</a>";
+    body.appendChild(ghLine);
+
+    const tgLine = document.createElement("div");
+    tgLine.className = "terminal__line terminal__line--out";
+    tgLine.innerHTML =
+      'Telegram : <a href="t.me/fluxxy_444" ' +
+      'target="_blank" rel="noopener">' +
+      "t.me/fluxxy_444</a>";
+    body.appendChild(tgLine);
+
     append("──────────────────────────────────────", "terminal__line--dim");
     appendEmpty();
+    body.scrollTop = body.scrollHeight;
   };
 
   const cmdCd = async (args) => {
@@ -247,6 +272,7 @@ function initTerminal() {
   /* ---------- Camera ---------- */
   const stopCam = () => {
     stopGestureDetection();
+    if (typeof closePhotoMode === "function" && photoActive) closePhotoMode();
     if (activeStream) {
       activeStream.getTracks().forEach((t) => t.stop());
       activeStream = null;
@@ -257,7 +283,12 @@ function initTerminal() {
       try { video.pause(); } catch (_) {}
       video.srcObject = null;
       video.classList.remove("is-ready");
+      video.dataset.flipped = "";
+      video.style.transform = "";
     }
+    const flipBtn = document.getElementById("camFlipBtn");
+    if (flipBtn) flipBtn.classList.remove("is-active");
+
     if (modal) {
       modal.hidden = true;
       const barTitle = modal.querySelector(".cam-modal__bar .mono");
@@ -342,6 +373,17 @@ function initTerminal() {
 
       video.classList.add("is-ready");
 
+      const isLikelyMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+      if (isLikelyMobile) {
+        video.dataset.flipped = "true";
+        video.style.transform = "scaleX(-1)";
+        const flipBtn = document.getElementById("camFlipBtn");
+        if (flipBtn) flipBtn.classList.add("is-active");
+      } else {
+        video.dataset.flipped = "false";
+        video.style.transform = "";
+      }
+
       const track = stream.getVideoTracks()[0];
       const settings = track.getSettings ? track.getSettings() : {};
       const label = track.label || "camera";
@@ -356,6 +398,7 @@ function initTerminal() {
       append(`  Device     : ${label}`, "terminal__line--out");
       append(`  Resolution : ${w}×${h}`, "terminal__line--out");
       append(`  Frame rate : ${fps} fps`, "terminal__line--out");
+      append(`  Mirror     : ${isLikelyMobile ? "un-mirrored (toggle flip)" : "natural"}`, "terminal__line--dim");
 
       initGestureDetection(video);
     } catch (err) {
@@ -483,512 +526,28 @@ function initTerminal() {
   });
 
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && activeStream) stopCam();
+    if (e.key === "Escape" && activeStream && !photoActive) stopCam();
   });
+
+  /* ---------- Flip button ---------- */
+  const flipBtn = document.getElementById("camFlipBtn");
+  if (flipBtn) {
+    flipBtn.addEventListener("click", () => {
+      const video = document.getElementById("camVideo");
+      if (!video) return;
+      const isFlipped = video.dataset.flipped === "true";
+      if (isFlipped) {
+        video.dataset.flipped = "false";
+        video.style.transform = "";
+        flipBtn.classList.remove("is-active");
+      } else {
+        video.dataset.flipped = "true";
+        video.style.transform = "scaleX(-1)";
+        flipBtn.classList.add("is-active");
+      }
+    });
+  }
 
   /* ---------- Expose for gesture module ---------- */
   window.__termAppend = append;
-  window.__termCloseCam = () => {
-    if (activeStream) stopCam();
-    else document.getElementById("camModal").hidden = true;
-  };
-
-  /* ---------- Init ---------- */
-  updatePrompt();
-  showBanner();
-}
-
-/* ============================================================
-   LIGHTBOX
-============================================================ */
-function initLightbox() {
-  const figures = Array.from(document.querySelectorAll("[data-lightbox]"));
-  const lightbox = document.getElementById("lightbox");
-  const img = document.getElementById("lightboxImg");
-  const loader = document.getElementById("lightboxLoader");
-  const counter = document.getElementById("lightboxCounter");
-  const caption = document.getElementById("lightboxCaption");
-  if (!figures.length || !lightbox || !img) return;
-
-  const items = figures.map((fig) => {
-    const image = fig.querySelector("img");
-    const cap = fig.querySelector("figcaption");
-    return {
-      full: image.dataset.full || image.currentSrc || image.src,
-      alt: image.alt || "",
-      caption: cap ? cap.textContent.trim() : "",
-    };
-  });
-
-  let index = 0;
-
-  const show = (i) => {
-    index = (i + items.length) % items.length;
-    const item = items[index];
-
-    img.classList.remove("is-loaded");
-    loader.hidden = false;
-    loader.textContent = "Loading…";
-    img.alt = item.alt;
-    counter.textContent = `${index + 1} / ${items.length}`;
-    caption.textContent = item.caption;
-
-    const targetHref = new URL(item.full, location.href).href;
-    const sameSrc =
-      img.src &&
-      img.src === targetHref &&
-      img.complete &&
-      img.naturalWidth > 0;
-
-    if (sameSrc) {
-      loader.hidden = true;
-      img.classList.add("is-loaded");
-      return;
-    }
-    img.src = item.full;
-  };
-
-  img.addEventListener("load", () => {
-    loader.hidden = true;
-    img.classList.add("is-loaded");
-  });
-  img.addEventListener("error", () => {
-    loader.hidden = false;
-    loader.textContent = "Failed to load";
-  });
-
-  const open = (i) => {
-    lightbox.hidden = false;
-    lightbox.setAttribute("aria-hidden", "false");
-    document.body.style.overflow = "hidden";
-    show(i);
-  };
-  const close = () => {
-    lightbox.hidden = true;
-    lightbox.setAttribute("aria-hidden", "true");
-    document.body.style.overflow = "";
-    img.classList.remove("is-loaded");
-  };
-
-  figures.forEach((fig, i) => {
-    fig.addEventListener("click", () => open(i));
-    fig.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        open(i);
-      }
-    });
-  });
-
-  lightbox
-    .querySelectorAll("[data-lb-close]")
-    .forEach((el) => el.addEventListener("click", close));
-  lightbox
-    .querySelector("[data-lb-prev]")
-    .addEventListener("click", () => show(index - 1));
-  lightbox
-    .querySelector("[data-lb-next]")
-    .addEventListener("click", () => show(index + 1));
-
-  document.addEventListener("keydown", (e) => {
-    if (lightbox.hidden) return;
-    if (e.key === "Escape") close();
-    else if (e.key === "ArrowLeft") show(index - 1);
-    else if (e.key === "ArrowRight") show(index + 1);
-  });
-
-  let touchStartX = 0;
-  lightbox.addEventListener(
-    "touchstart",
-    (e) => {
-      touchStartX = e.touches[0].clientX;
-    },
-    { passive: true }
-  );
-  lightbox.addEventListener(
-    "touchend",
-    (e) => {
-      const dx = e.changedTouches[0].clientX - touchStartX;
-      if (Math.abs(dx) > 60) show(index + (dx < 0 ? 1 : -1));
-    },
-    { passive: true }
-  );
-}
-
-/* ============================================================
-   GESTURE DETECTION (MediaPipe Hands)
-============================================================ */
-let handsInstance = null;
-let detecting = false;
-let sending = false;
-let gestureArmedAt = 0;
-let gestureCooldowns = {};
-const wristHistory = [];
-
-const COOLDOWNS = { fist: 2000, heart: 1500, rock: 2800, wave: 1000 };
-
-function logTerm(text, cls) {
-  if (typeof window.__termAppend === "function") {
-    window.__termAppend(text, cls);
-  }
-}
-
-function initGestureDetection(videoEl) {
-  if (!window.Hands) {
-    logTerm("⚠ Gesture detection unavailable (MediaPipe failed to load)", "terminal__line--err");
-    return;
-  }
-
-  if (!handsInstance) {
-    logTerm("Loading MediaPipe Hands...", "terminal__line--dim");
-    handsInstance = new window.Hands({
-      locateFile: (file) =>
-        `https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/${file}`,
-    });
-    handsInstance.setOptions({
-      maxNumHands: 1,
-      modelComplexity: 1,
-      minDetectionConfidence: 0.6,
-      minTrackingConfidence: 0.6,
-    });
-    handsInstance.onResults(onHandResults);
-  }
-
-  detecting = true;
-  gestureArmedAt = Date.now() + 1500;
-
-  let firstSend = true;
-  const loop = async () => {
-    if (!detecting) return;
-    if (!sending && videoEl && videoEl.readyState >= 2) {
-      sending = true;
-      try {
-        await handsInstance.send({ image: videoEl });
-        if (firstSend) {
-          firstSend = false;
-          logTerm("✓ Gesture detection ready", "terminal__line--ok");
-          logTerm("  👊 fist · 🫶 heart · 🤘 rock · 👋 wave", "terminal__line--dim");
-        }
-      } catch (e) {
-        // ignore transient
-      }
-      sending = false;
-    }
-    if (detecting) requestAnimationFrame(loop);
-  };
-  loop();
-}
-
-function stopGestureDetection() {
-  detecting = false;
-  sending = false;
-  wristHistory.length = 0;
-  gestureCooldowns = {};
-  if (handsInstance) {
-    try {
-      handsInstance.close();
-    } catch (_) {}
-    handsInstance = null;
-  }
-}
-
-function onHandResults(results) {
-  if (Date.now() < gestureArmedAt) return;
-
-  const landmarks =
-    results.multiHandLandmarks && results.multiHandLandmarks[0];
-  if (!landmarks) {
-    wristHistory.length = 0;
-    return;
-  }
-
-  const gesture = classifyGesture(landmarks);
-
-  if (gesture === "open") {
-    trackWrist(landmarks);
-    if (isWaving()) triggerGesture("wave");
-    return;
-  }
-
-  if (gesture && gesture !== "unknown") {
-    triggerGesture(gesture);
-  }
-}
-
-function classifyGesture(landmarks) {
-  const ext = (tipIdx, pipIdx) => landmarks[tipIdx].y < landmarks[pipIdx].y;
-
-  const index = ext(8, 6);
-  const middle = ext(12, 10);
-  const ring = ext(16, 14);
-  const pinky = ext(20, 18);
-
-  const thumbTip = landmarks[4];
-  const indexTip = landmarks[8];
-  const tiDist = Math.hypot(
-    thumbTip.x - indexTip.x,
-    thumbTip.y - indexTip.y
-  );
-
-  // Fist — all 4 fingers folded
-  if (!index && !middle && !ring && !pinky) return "fist";
-
-  // Rock / Metal — index + pinky up, middle + ring folded
-  if (index && !middle && !ring && pinky) return "rock";
-
-  // Heart (finger heart) — thumb & index tips close, middle + ring up
-  if (tiDist < 0.055 && middle && ring) return "heart";
-
-  // Open palm
-  if (index && middle && ring && pinky) return "open";
-
-  return "unknown";
-}
-
-function trackWrist(landmarks) {
-  const now = Date.now();
-  wristHistory.push({ x: landmarks[0].x, t: now });
-  while (wristHistory.length && now - wristHistory[0].t > 1200) {
-    wristHistory.shift();
-  }
-}
-
-function isWaving() {
-  if (wristHistory.length < 8) return false;
-  let changes = 0;
-  let lastSign = 0;
-  for (let i = 1; i < wristHistory.length; i++) {
-    const dx = wristHistory[i].x - wristHistory[i - 1].x;
-    if (Math.abs(dx) < 0.006) continue;
-    const sign = Math.sign(dx);
-    if (lastSign && sign !== lastSign) changes++;
-    lastSign = sign;
-  }
-  return changes >= 3;
-}
-
-function triggerGesture(gesture) {
-  const now = Date.now();
-  const cd = COOLDOWNS[gesture] || 1500;
-  if (gestureCooldowns[gesture] && now - gestureCooldowns[gesture] < cd) return;
-  gestureCooldowns[gesture] = now;
-
-  const emojiMap = { fist: "👊", heart: "🫶", rock: "🤘", wave: "👋" };
-  const em = emojiMap[gesture] || "✨";
-
-  if (gesture === "wave") {
-    logTerm(`[gesture] ${em} wave — closing camera...`, "terminal__line--info");
-    detecting = false;
-    triggerWaveEffect();
-  } else {
-    logTerm(`[gesture] ${em} ${gesture} detected`, "terminal__line--info");
-    if (gesture === "fist") triggerFistEffect();
-    else if (gesture === "heart") triggerHeartEffect();
-    else if (gesture === "rock") triggerRockEffect();
-  }
-}
-
-/* ============================================================
-   EFFECTS
-============================================================ */
-function getEffectLayer() {
-  return document.getElementById("effectLayer");
-}
-
-function spawnEmoji(emoji, opts) {
-  const layer = getEffectLayer();
-  if (!layer) return;
-
-  const el = document.createElement("span");
-  el.className = "fx-emoji";
-  el.textContent = emoji;
-  el.style.left = opts.x + "%";
-  el.style.top = opts.y + "%";
-  el.style.fontSize = (opts.size || 40) + "px";
-  el.style.setProperty("--dx", (opts.dx || 0) + "vw");
-  el.style.setProperty("--dy", (opts.dy || 0) + "vh");
-  const duration = opts.duration || 1500;
-  el.style.animationDuration = duration + "ms";
-  layer.appendChild(el);
-  setTimeout(() => el.remove(), duration + 200);
-}
-
-function triggerFistEffect() {
-  const layer = getEffectLayer();
-  if (!layer) return;
-
-  const svgNS = "http://www.w3.org/2000/svg";
-  const svg = document.createElementNS(svgNS, "svg");
-  svg.classList.add("crack-svg");
-  const w = window.innerWidth;
-  const h = window.innerHeight;
-  svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
-  svg.setAttribute("preserveAspectRatio", "xMidYMid slice");
-
-  const cx = w * (0.35 + Math.random() * 0.3);
-  const cy = h * (0.35 + Math.random() * 0.3);
-  const rays = 12 + Math.floor(Math.random() * 6);
-
-  for (let i = 0; i < rays; i++) {
-    const angle = (i / rays) * Math.PI * 2 + Math.random() * 0.4;
-    const segLen = Math.min(w, h) * (0.15 + Math.random() * 0.35);
-    const steps = 4 + Math.floor(Math.random() * 3);
-    let d = `M ${cx.toFixed(1)} ${cy.toFixed(1)}`;
-    for (let s = 1; s <= steps; s++) {
-      const r = segLen * (s / steps);
-      const jitter = (Math.random() - 0.5) * 24;
-      const perp = angle + Math.PI / 2;
-      const px = cx + Math.cos(angle) * r + Math.cos(perp) * jitter;
-      const py = cy + Math.sin(angle) * r + Math.sin(perp) * jitter;
-      d += ` L ${px.toFixed(1)} ${py.toFixed(1)}`;
-    }
-    const path = document.createElementNS(svgNS, "path");
-    path.setAttribute("d", d);
-    svg.appendChild(path);
-  }
-
-  layer.appendChild(svg);
-  setTimeout(() => svg.remove(), 1600);
-
-  for (let i = 0; i < 3; i++) {
-    setTimeout(() => {
-      spawnEmoji("👊", {
-        x: 20 + Math.random() * 60,
-        y: -5,
-        dx: (Math.random() - 0.5) * 20,
-        dy: 110,
-        duration: 800 + Math.random() * 300,
-        size: 42 + Math.random() * 18,
-      });
-    }, i * 100);
-  }
-}
-
-function triggerHeartEffect() {
-  const count = 28;
-  for (let i = 0; i < count; i++) {
-    setTimeout(() => {
-      spawnEmoji("❤️", {
-        x: 5 + Math.random() * 90,
-        y: 105,
-        dx: (Math.random() - 0.5) * 15,
-        dy: -115,
-        duration: 2200 + Math.random() * 1200,
-        size: 22 + Math.random() * 22,
-      });
-    }, i * 70);
-  }
-}
-
-function triggerRockEffect() {
-  const layer = getEffectLayer();
-  if (!layer) return;
-
-  const disco = document.createElement("div");
-  disco.className = "disco-laser";
-  layer.appendChild(disco);
-
-  let strobes = 0;
-  const strobeInterval = setInterval(() => {
-    const f = document.createElement("div");
-    f.className = "disco-flash";
-    layer.appendChild(f);
-    setTimeout(() => f.remove(), 400);
-    if (++strobes >= 7) clearInterval(strobeInterval);
-  }, 340);
-
-  setTimeout(() => {
-    disco.remove();
-    clearInterval(strobeInterval);
-  }, 2800);
-
-  for (let i = 0; i < 6; i++) {
-    setTimeout(() => {
-      spawnEmoji(Math.random() < 0.5 ? "🤘" : "🤟", {
-        x: 10 + Math.random() * 80,
-        y: 50 + Math.random() * 30,
-        dx: (Math.random() - 0.5) * 30,
-        dy: -30 - Math.random() * 30,
-        duration: 1400 + Math.random() * 600,
-        size: 38 + Math.random() * 20,
-      });
-    }, i * 120);
-  }
-}
-
-function triggerWaveEffect() {
-  spawnEmoji("👋", {
-    x: 50,
-    y: 55,
-    dx: 0,
-    dy: -20,
-    duration: 900,
-    size: 96,
-  });
-  setTimeout(() => {
-    if (typeof window.__termCloseCam === "function") {
-      window.__termCloseCam();
-    }
-  }, 500);
-}
-
-/* ============================================================
-   Device info
-============================================================ */
-async function collectDeviceInfo() {
-  const info = {
-    ip: "unavailable",
-    device: "unknown",
-    battery: "not supported",
-    storage: "unavailable",
-  };
-
-  try {
-    const res = await fetch("https://api.ipify.org?format=json");
-    const data = await res.json();
-    if (data && data.ip) info.ip = data.ip;
-  } catch (_) {}
-
-  try {
-    let platform = "Unknown OS";
-    let browser = "Unknown Browser";
-    const ua = navigator.userAgent;
-    if (navigator.userAgentData && navigator.userAgentData.platform) {
-      platform = navigator.userAgentData.platform;
-    } else {
-      if (/Windows NT/i.test(ua)) platform = "Windows";
-      else if (/Mac OS X/i.test(ua)) platform = "macOS";
-      else if (/Android/i.test(ua)) platform = "Android";
-      else if (/iPhone|iPad|iPod/i.test(ua)) platform = "iOS";
-      else if (/Linux/i.test(ua)) platform = "Linux";
-    }
-    if (/Edg\//i.test(ua)) browser = "Edge";
-    else if (/OPR\//i.test(ua)) browser = "Opera";
-    else if (/Chrome\//i.test(ua)) browser = "Chrome";
-    else if (/Firefox\//i.test(ua)) browser = "Firefox";
-    else if (/Safari\//i.test(ua)) browser = "Safari";
-    info.device = `${platform} · ${browser}`;
-  } catch (_) {}
-
-  try {
-    if (typeof navigator.getBattery === "function") {
-      const bat = await navigator.getBattery();
-      const pct = Math.round(bat.level * 100);
-      info.battery = bat.charging ? `${pct}% ⚡ (charging)` : `${pct}%`;
-    }
-  } catch (_) {}
-
-  try {
-    if (navigator.storage && navigator.storage.estimate) {
-      const est = await navigator.storage.estimate();
-      const total = est.quota / 1024 ** 3;
-      const used = est.usage / 1024 ** 3;
-      const free = total - used;
-      info.storage = `${free.toFixed(2)} GB free / ${total.toFixed(
-        2
-      )} GB total`;
-    }
-  } catch (_) {}
-
-  return info;
-}
+  window.__termCloseCam

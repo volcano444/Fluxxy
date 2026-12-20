@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Fluxxxy — Web Developer, Termux Tool Maker, Designer." />
+  <meta name="description" content="Fluxxy — Web Developer, Termux Tool Maker, Designer." />
   <meta name="theme-color" content="#0d0d0d" />
-  <title>Fluxxxy — Web Developer & Tools Maker</title>
+  <title>Fluxxy — Web Developer & Tools Maker</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -18,7 +18,7 @@
   <div class="grain" aria-hidden="true"></div>
 
   <header class="nav">
-    <a href="#top" class="nav__brand">Fluxxxy<span class="nav__dot">.</span></a>
+    <a href="#top" class="nav__brand">Fluxxy<span class="nav__dot">.</span></a>
     <nav class="nav__links" aria-label="Primary">
       <a href="#about">About</a>
       <a href="#work">Work</a>
@@ -35,14 +35,13 @@
         <span class="mono">2025</span>
       </div>
 
-      <h1 class="hero__title" aria-label="Fluxxxy">
+      <h1 class="hero__title" aria-label="Fluxxy">
         <span class="letter" style="--i:0">F</span>
         <span class="letter" style="--i:1">l</span>
         <span class="letter" style="--i:2">u</span>
         <span class="letter" style="--i:3">x</span>
         <span class="letter" style="--i:4">x</span>
-        <span class="letter" style="--i:5">x</span>
-        <span class="letter" style="--i:6">y</span>
+        <span class="letter" style="--i:5">y</span>
       </h1>
 
       <p class="hero__sub">Web Developer · Termux Tool Maker · Designer</p>
@@ -58,7 +57,7 @@
       <div class="about__num mono">(02)</div>
       <div class="about__body">
         <h2 class="about__title">
-          Aku Fluxxxy, <em>Developer Web</em> dan pengembang Tools berbasis
+          Aku Fluxxy, <em>Developer Web</em> dan pengembang Tools berbasis
           <em>Termux</em>, sekaligus Desainer.
         </h2>
         <p class="about__text">
@@ -149,13 +148,13 @@
           <span class="terminal__dot terminal__dot--red"></span>
           <span class="terminal__dot terminal__dot--yellow"></span>
           <span class="terminal__dot terminal__dot--green"></span>
-          <span class="terminal__title">fluxxxy@portfolio — bash</span>
+          <span class="terminal__title">fluxxy@portfolio — bash</span>
         </div>
 
         <div class="terminal__body" id="terminalBody" aria-live="polite"></div>
 
         <div class="terminal__input-line">
-          <span class="terminal__prompt" id="terminalPrompt">fluxxxy@portfolio:~$</span>
+          <span class="terminal__prompt" id="terminalPrompt">fluxxy@portfolio:~$</span>
           <input
             class="terminal__input"
             id="terminalInput"
@@ -172,12 +171,17 @@
     <!-- CONTACT -->
     <section class="contact reveal" id="contact">
       <div class="contact__num mono">(05)</div>
-      <h2 class="contact__title">Mari <em>terhubung</em>.</h2>
+      <h2 class="contact__title">Fluxxy <em>On Media Social</em>.</h2>
 
       <div class="contact__grid">
-        <a class="contact__card" href="mailto:hello@fluxxxy.dev">
-          <span class="mono">Email</span>
-          <span class="contact__value">hello@fluxxxy.dev</span>
+        <a
+          class="contact__card contact__card--wa"
+          href="https://whatsapp.com/channel/0029VbDsPB4C1FuJcFjbgV1t"
+          target="_blank"
+          rel="noopener"
+        >
+          <span class="mono">Channel WhatsApp</span>
+          <span class="contact__value">Fluxxy Channel</span>
           <span class="contact__arrow" aria-hidden="true">↗</span>
         </a>
         <a class="contact__card" href="https://github.com/volcano444" target="_blank" rel="noopener">
@@ -185,9 +189,9 @@
           <span class="contact__value">github.com/volcano444</span>
           <span class="contact__arrow" aria-hidden="true">↗</span>
         </a>
-        <a class="contact__card" href="https://t.me/+hnw_je21UYI4Y2Q9" target="_blank" rel="noopener">
+        <a class="contact__card" href="https://t.me/fluxxy_444" target="_blank" rel="noopener">
           <span class="mono">Telegram</span>
-          <span class="contact__value">Join on Telegram</span>
+          <span class="contact__value">Fluxxy</span>
           <span class="contact__arrow" aria-hidden="true">↗</span>
         </a>
       </div>
@@ -195,7 +199,7 @@
   </main>
 
   <footer class="footer">
-    <span class="mono">© 2025 Fluxxxy</span>
+    <span class="mono">© 2025 Fluxxy</span>
     <span class="mono">Built with care.</span>
   </footer>
 
@@ -212,7 +216,32 @@
       </div>
       <div class="cam-modal__foot">
         <span class="mono">preview only · no capture</span>
-        <button class="cam-modal__btn" data-close>close-cam</button>
+        <div class="cam-modal__actions">
+          <button class="cam-modal__btn" id="camPhotoBtn" type="button">photo</button>
+          <button class="cam-modal__btn" id="camFlipBtn" type="button">flip</button>
+          <button class="cam-modal__btn" data-close>close-cam</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHOTO MODAL -->
+  <div class="photo-modal" id="photoModal" hidden>
+    <div class="photo-modal__backdrop" data-photo-close></div>
+    <div class="photo-modal__panel" role="dialog" aria-modal="true" aria-label="Photo capture">
+      <div class="photo-modal__bar">
+        <span class="mono">photo — cyber snapshot</span>
+        <button class="photo-modal__close" data-photo-close aria-label="Close photo">×</button>
+      </div>
+      <div class="photo-modal__stage">
+        <canvas class="photo-modal__canvas" id="photoCanvas"></canvas>
+      </div>
+      <div class="photo-modal__foot">
+        <span class="mono">click capture to download</span>
+        <div class="photo-modal__actions">
+          <button class="cam-modal__btn" id="photoCaptureBtn" type="button">capture</button>
+          <button class="cam-modal__btn" data-photo-close type="button">close</button>
+        </div>
       </div>
     </div>
   </div>
