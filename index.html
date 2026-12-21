@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Fluxxy — Web Developer, Termux Tool Maker, Designer." />
+  <meta name="theme-color" content="#0d0d0d" />
+  <title>Fluxxy — Web Developer & Tools Maker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css?v=3" />
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="nav">
+    <a href="#top" class="nav__brand">Fluxxy<span class="nav__dot">.</span></a>
+    <nav class="nav__links" aria-label="Primary">
+      <a href="#about">About</a>
+      <a href="#work">Work</a>
+      <a href="#terminal">Terminal</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero__meta">
+        <span class="mono">(01) — Portfolio</span>
+        <span class="mono">2026</span>
+      </div>
+
+      <div class="orbit" id="orbit">
+        <div class="orbit__icons" aria-hidden="true">
+          <span class="orbit__icon" style="--a:-90deg"><img src="images/icons/termux.svg" alt="" /></span>
+          <span class="orbit__icon" style="--a:-18deg"><img src="images/icons/github.svg" alt="" /></span>
+          <span class="orbit__icon" style="--a:54deg"><img src="images/icons/html5.svg" alt="" /></span>
+          <span class="orbit__icon" style="--a:126deg"><img src="images/icons/css3.svg" alt="" /></span>
+          <span class="orbit__icon" style="--a:198deg"><img src="images/icons/javascript.svg" alt="" /></span>
+        </div>
+        <button class="orbit__core" type="button" aria-label="Foto Fluxxy, tampilkan ikon keahlian">
+          <img class="orbit__face orbit__face--photo" src="images/fluxxy-own-1.png" alt="" />
+          <img class="orbit__face orbit__face--github" src="images/icons/github.svg" alt="" />
+          <img class="orbit__face orbit__face--termux" src="images/icons/termux.svg" alt="" />
+        </button>
+      </div>
+
+      <h1 class="hero__title" aria-label="Fluxxy">
+        <span class="letter" style="--i:0">F</span>
+        <span class="letter" style="--i:1">l</span>
+        <span class="letter" style="--i:2">u</span>
+        <span class="letter" style="--i:3">x</span>
+        <span class="letter" style="--i:4">x</span>
+        <span class="letter" style="--i:5">y</span>
+      </h1>
+
+      <p class="hero__sub">Web Developer · Termux Tool Maker · Designer</p>
+
+      <div class="hero__scroll">
+        <span class="mono">Scroll</span>
+        <span class="hero__scroll-line"></span>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about reveal" id="about">
+      <div class="about__num mono">(02)</div>
+      <div class="about__body">
+        <h2 class="about__title">
+          Aku Fluxxy, <em>Developer Web</em> dan pengembang Tools berbasis
+          <em>Termux</em>, sekaligus Desainer.
+        </h2>
+        <p class="about__text">
+          Aku membangun antarmuka yang tenang, kode yang rapi, dan utilitas
+          yang benar-benar berguna di terminal. Fokus utamaku ada pada
+          hal-hal kecil yang bekerja dengan baik.
+        </p>
+      </div>
+    </section>
+
+    <!-- PROJECT -->
+    <section class="project reveal" id="work">
+      <div class="project__header">
+        <span class="mono project__num">(03)</span>
+        <h2 class="project__title">FLUXXINT</h2>
+        <p class="project__tag mono">Python · Linux · Termux</p>
+      </div>
+
+      <p class="project__desc">
+        FLUXXINT merupakan tool berbasis Python yang dapat dijalankan di
+        lingkungan Linux dan Termux. FLUXXINT menyediakan berbagai utilitas
+        open source.
+      </p>
+
+      <div class="gallery">
+        <figure
+          class="gallery__item gallery__item--wide"
+          data-lightbox
+          tabindex="0"
+          role="button"
+          aria-label="Buka gambar 01 — Interface"
+        >
+          <img
+            src="images/fluxxint-1.jpg"
+            data-full="images/fluxxint-1.jpg"
+            alt="FLUXXINT — tampilan utama"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption class="mono">01 — Interface</figcaption>
+        </figure>
+
+        <figure
+          class="gallery__item"
+          data-lightbox
+          tabindex="0"
+          role="button"
+          aria-label="Buka gambar 02 — Feature"
+        >
+          <img
+            src="images/fluxxint-2.jpg"
+            data-full="images/fluxxint-2.jpg"
+            alt="FLUXXINT — fitur"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption class="mono">02 — Feature</figcaption>
+        </figure>
+
+        <figure
+          class="gallery__item"
+          data-lightbox
+          tabindex="0"
+          role="button"
+          aria-label="Buka gambar 03 — Detail"
+        >
+          <img
+            src="images/fluxxint-3.jpg"
+            data-full="images/fluxxint-3.jpg"
+            alt="FLUXXINT — detail"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption class="mono">03 — Detail</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- TERMINAL -->
+    <section class="terminal-section reveal" id="terminal">
+      <div class="terminal-section__header">
+        <span class="mono">(04) — Terminal</span>
+        <span class="mono terminal-section__hint">ketik "help" untuk daftar perintah</span>
+      </div>
+
+      <div class="terminal">
+        <div class="terminal__bar">
+          <span class="terminal__dot terminal__dot--red"></span>
+          <span class="terminal__dot terminal__dot--yellow"></span>
+          <span class="terminal__dot terminal__dot--green"></span>
+          <span class="terminal__title">fluxxy@portfolio — bash</span>
+        </div>
+
+        <div class="terminal__body" id="terminalBody" aria-live="polite"></div>
+
+        <div class="terminal__input-line">
+          <span class="terminal__prompt" id="terminalPrompt">fluxxy@portfolio:~$</span>
+          <input
+            class="terminal__input"
+            id="terminalInput"
+            type="text"
+            autocomplete="off"
+            autocapitalize="off"
+            spellcheck="false"
+            aria-label="Terminal input"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact reveal" id="contact">
+      <div class="contact__num mono">(05)</div>
+      <h2 class="contact__title">Fluxxy <em>On Media Social</em>.</h2>
+
+      <div class="contact__grid">
+        <a
+          class="contact__card contact__card--wa"
+          href="https://whatsapp.com/channel/0029VbDsPB4C1FuJcFjbgV1t"
+          target="_blank"
+          rel="noopener"
+        >
+          <span class="mono">Channel WhatsApp</span>
+          <span class="contact__value">Fluxxy Channel</span>
+          <span class="contact__arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="contact__card" href="https://github.com/volcano444" target="_blank" rel="noopener">
+          <span class="mono">GitHub</span>
+          <span class="contact__value">github.com/volcano444</span>
+          <span class="contact__arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="contact__card" href="https://t.me/fluxxy_444" target="_blank" rel="noopener">
+          <span class="mono">Telegram</span>
+          <span class="contact__value">Fluxxy</span>
+          <span class="contact__arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span class="mono">© 2025 Fluxxy</span>
+    <span class="mono">Built with care.</span>
+  </footer>
+
+  <!-- CAMERA MODAL -->
+  <div class="cam-modal" id="camModal" hidden>
+    <div class="cam-modal__backdrop" data-close></div>
+    <div class="cam-modal__panel" role="dialog" aria-modal="true" aria-label="Camera preview">
+      <div class="cam-modal__bar">
+        <span class="mono">camera — live preview</span>
+        <button class="cam-modal__close" data-close aria-label="Close camera">×</button>
+      </div>
+      <div class="cam-modal__stage">
+        <video class="cam-modal__video" id="camVideo" autoplay playsinline muted></video>
+      </div>
+      <div class="cam-modal__foot">
+        <span class="mono">preview only · no capture</span>
+        <div class="cam-modal__actions">
+          <button class="cam-modal__btn" id="camPhotoBtn" type="button">photo</button>
+          <button class="cam-modal__btn" id="camFlipBtn" type="button">flip</button>
+          <button class="cam-modal__btn" data-close>close-cam</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHOTO MODAL -->
+  <div class="photo-modal" id="photoModal" hidden>
+    <div class="photo-modal__backdrop" data-photo-close></div>
+    <div class="photo-modal__panel" role="dialog" aria-modal="true" aria-label="Photo capture">
+      <div class="photo-modal__bar">
+        <span class="mono">photo — cyber snapshot</span>
+        <button class="photo-modal__close" data-photo-close aria-label="Close photo">×</button>
+      </div>
+      <div class="photo-modal__stage">
+        <canvas class="photo-modal__canvas" id="photoCanvas"></canvas>
+      </div>
+      <div class="photo-modal__foot">
+        <span class="mono">click capture to download</span>
+        <div class="photo-modal__actions">
+          <button class="cam-modal__btn" id="photoCaptureBtn" type="button">capture</button>
+          <button class="cam-modal__btn" data-photo-close type="button">close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox" hidden aria-hidden="true">
+    <div class="lightbox__backdrop" data-lb-close></div>
+
+    <button class="lightbox__close" data-lb-close aria-label="Tutup">×</button>
+    <button class="lightbox__nav lightbox__nav--prev" data-lb-prev aria-label="Sebelumnya">←</button>
+    <button class="lightbox__nav lightbox__nav--next" data-lb-next aria-label="Berikutnya">→</button>
+
+    <div class="lightbox__stage">
+      <img class="lightbox__img" id="lightboxImg" alt="" />
+      <div class="lightbox__loader" id="lightboxLoader">Loading…</div>
+    </div>
+
+    <div class="lightbox__meta">
+      <span class="mono" id="lightboxCounter">1 / 3</span>
+      <span class="mono" id="lightboxCaption"></span>
+    </div>
+  </div>
+
+  <!-- EFFECT LAYER (gesture effects) -->
+  <div class="effect-layer" id="effectLayer" aria-hidden="true"></div>
+
+  <!-- MediaPipe Hands (gesture detection) -->
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/hands.js"></script>
+  <script src="./script.js?v=3" defer></script>
+</body>
+</html>
