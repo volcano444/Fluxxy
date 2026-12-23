@@ -1395,6 +1395,14 @@ section {
 }
 .orbit__icon img { width: 100%; height: 100%; object-fit: contain; }
 
+/* Termux SVG compatibility */
+.orbit__icon img[src$="icons/termux.svg"],
+.orbit__face--termux {
+  color-scheme: only light;
+  forced-color-adjust: none;
+  filter: none;
+}
+
 /* aktif: foto tetap tampil, ikon keluar, mengorbit, lalu masuk lagi */
 .orbit.is-active .orbit__face { animation: none; }
 .orbit.is-active .orbit__icon { opacity: 1; animation: orbitIcon 9s linear infinite; }
