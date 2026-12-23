@@ -2,6 +2,7 @@
    Fluxxy Portfolio — script.js
 ============================================================ */
 document.addEventListener("DOMContentLoaded", () => {
+  initTheme();
   initReveal();
   initHeroScroll();
   initImageFallback();
@@ -1658,3 +1659,44 @@ document.addEventListener("DOMContentLoaded", () => {
     else img.addEventListener("error", fallback, { once: true });
   });
 });
+
+/* ============================================================
+   THEME — Dark · Dark Blue
+============================================================ */
+function initTheme() {
+  const btn = document.getElementById("themeToggle");
+  if (!btn) return;
+
+  const themes = ["dark", "blue"];
+  const labels = {
+    dark: "Mode gelap",
+    blue: "Mode biru gelap",
+  };
+
+  const getCurrent = () => {
+    const t = document.documentElement.getAttribute("data-theme");
+    return themes.includes(t) ? t : "dark";
+  };
+
+  const apply = (t, animate) => {
+    document.documentElement.setAttribute("data-theme", t);
+    btn.setAttribute("aria-label", `Ganti mode tampilan — sekarang: ${labels[t]}`);
+    btn.setAttribute("title", labels[t]);
+    try { localStorage.setItem("fluxxy-theme", t); } catch (_) {}
+
+    if (animate) {
+      btn.classList.remove("is-switching");
+      void btn.offsetWidth;
+      btn.classList.add("is-switching");
+      setTimeout(() => btn.classList.remove("is-switching"), 450);
+    }
+  };
+
+  let current = getCurrent();
+  apply(current, false);
+
+  btn.addEventListener("click", () => {
+    current = current === "dark" ? "blue" : "dark";
+    apply(current, true);
+  });
+}

@@ -1407,7 +1407,256 @@ section {
 }
 
 /* logo GitHub aslinya gelap, dibalik agar terlihat */
-.orbit img[src$="icons/github.svg"] { filter: invert(1); }
+.orbit__icon img[src$="icons/github.svg"] {
+  filter: brightness(0) invert(1);
+}
+
+/* Face utama di dalam core — logo lebih besar, beri glow */
+.orbit__face--github {
+  padding: 22%;                               /* sedikit lebih besar dari 26% */
+  filter: brightness(0) invert(1)
+          drop-shadow(0 0 14px rgba(255, 255, 255, 0.45))
+          drop-shadow(0 0 6px  rgba(255, 255, 255, 0.30));
+}
+
+/* Blue mode — glow biru elektrik */
+:root[data-theme="blue"] .orbit__face--github {
+  filter: brightness(0) invert(1)
+          drop-shadow(0 0 14px rgba(77, 159, 255, 0.70))
+          drop-shadow(0 0 6px  rgba(77, 159, 255, 0.45));
+}
 /* teks cadangan kalau logo gagal dimuat */
 .orbit__text { display: grid; place-items: center; width: 100%; height: 100%; font: 500 0.55rem var(--mono); color: var(--accent); }
 .orbit__face.orbit__text { font-size: 2rem; }
+
+
+/* ============================================================
+   THEME SYSTEM — Dark (default) · Dark Blue (bold cool)
+   ============================================================ */
+
+/* ---------- Global smooth color transition on theme switch ---------- */
+* {
+  transition: background-color 0.5s var(--ease-out),
+              color 0.5s var(--ease-out),
+              border-color 0.5s var(--ease-out);
+}
+body { transition: background-color 0.7s var(--ease-out), color 0.7s var(--ease-out); }
+
+/* ---------- Dark Blue tokens ---------- */
+:root[data-theme="blue"] {
+  --bg: #060a12;
+  --bg-2: #0c1424;
+  --text: #e6eefc;
+  --muted: #6b7a95;
+  --accent: #4d9fff;
+  --line: rgba(230, 238, 252, 0.08);
+  --line-2: rgba(230, 238, 252, 0.18);
+}
+
+/* ---------- Nav actions wrapper ---------- */
+.nav__actions {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+/* ---------- Theme toggle button ---------- */
+.theme-toggle {
+  position: relative;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--line-2);
+  background: transparent;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  color: var(--text);
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color 0.4s var(--ease-out),
+              background 0.4s var(--ease-out),
+              transform 0.4s var(--ease-out),
+              color 0.4s var(--ease-out);
+}
+
+.theme-toggle:hover {
+  border-color: var(--accent);
+  background: var(--bg-2);
+  color: var(--accent);
+  transform: scale(1.06);
+}
+
+.theme-toggle:active { transform: scale(0.94); }
+
+.theme-toggle::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1px solid var(--accent);
+  opacity: 0;
+  transform: scale(0.72);
+  transition: opacity 0.5s var(--ease-out), transform 0.5s var(--ease-out);
+  pointer-events: none;
+}
+
+.theme-toggle:hover::after {
+  opacity: 0.4;
+  transform: scale(1);
+}
+
+.theme-icon {
+  position: absolute;
+  width: 17px;
+  height: 17px;
+  stroke: currentColor;
+  fill: none;
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.4);
+  transition: opacity 0.55s cubic-bezier(0.4, 0, 0.2, 1),
+              transform 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: none;
+  will-change: opacity, transform;
+}
+
+:root:not([data-theme="blue"]) .theme-icon--dark {
+  opacity: 1;
+  transform: rotate(0) scale(1);
+}
+:root[data-theme="blue"] .theme-icon--blue {
+  opacity: 1;
+  transform: rotate(0) scale(1);
+}
+
+/* Pop feedback saat klik */
+@keyframes themePop {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+.theme-toggle.is-switching { animation: themePop 0.4s var(--ease-out); }
+
+/* ---------- Blue: terminal tint (tetap gelap, nuansa biru) ---------- */
+:root[data-theme="blue"] .terminal {
+  background: #05070d;
+  border-color: var(--line-2);
+  box-shadow: 0 36px 70px -30px rgba(0, 0, 0, 0.85),
+              0 0 0 1px rgba(77, 159, 255, 0.06) inset;
+}
+:root[data-theme="blue"] .terminal__bar { background: #0a1020; }
+:root[data-theme="blue"] .terminal__input-line { background: #070b14; }
+:root[data-theme="blue"] .terminal__line--out { color: #c2d2ea; }
+:root[data-theme="blue"] .terminal__line--err { color: #ff6b7a; }
+:root[data-theme="blue"] .terminal__line--ok  { color: #5dd6a0; }
+:root[data-theme="blue"] .terminal__line--json { color: #8fb6e0; }
+
+/* ---------- Blue: orbit core glow ---------- */
+:root[data-theme="blue"] .orbit__core {
+  border-color: rgba(77, 159, 255, 0.6);
+  box-shadow: 0 0 0 7px var(--bg),
+              0 0 0 8px var(--line-2),
+              0 24px 60px -16px rgba(77, 159, 255, 0.32);
+}
+
+/* ---------- Blue: hero glow lebih dingin & bold ---------- */
+:root[data-theme="blue"] .hero::before {
+  background: radial-gradient(circle at center, rgba(77, 159, 255, 0.09), transparent 65%);
+}
+
+/* ---------- Blue: grain subtle lebih dingin ---------- */
+:root[data-theme="blue"] .grain { opacity: 0.045; }
+
+/* ---------- Blue: contact card WA tetap hijau, card lain ikut biru ---------- */
+:root[data-theme="blue"] .contact__card:hover {
+  border-color: rgba(77, 159, 255, 0.5);
+  background: rgba(77, 159, 255, 0.05);
+}
+
+/* ---------- Mobile tweaks for toggle ---------- */
+@media (max-width: 900px) {
+  .nav__actions { gap: 14px; }
+  .theme-toggle { width: 34px; height: 34px; }
+  .theme-icon { width: 15px; height: 15px; }
+}
+@media (max-width: 480px) {
+  .nav__actions { gap: 10px; }
+  .theme-toggle { width: 32px; height: 32px; }
+  .theme-icon { width: 14px; height: 14px; }
+  .nav__links { gap: 14px; }
+}
+
+/* ---------- Orbit core border/glow ---------- */
+:root[data-theme="light"] .orbit__core {
+  border-color: rgba(184, 146, 90, 0.55);
+  box-shadow: 0 0 0 7px var(--bg),
+              0 0 0 8px var(--line-2),
+              0 24px 60px -16px rgba(184, 146, 90, 0.28);
+}
+:root[data-theme="blue"] .orbit__core {
+  border-color: rgba(43, 127, 255, 0.55);
+  box-shadow: 0 0 0 7px var(--bg),
+              0 0 0 8px var(--line-2),
+              0 24px 60px -16px rgba(43, 127, 255, 0.28);
+}
+
+/* ---------- Hero scroll line track ---------- */
+:root[data-theme="light"] .hero__scroll-line,
+:root[data-theme="blue"]  .hero__scroll-line {
+  background: var(--line-2);
+}
+
+/* ---------- Camera / Photo modal theming ---------- */
+:root[data-theme="light"] .cam-modal__panel,
+:root[data-theme="blue"]  .cam-modal__panel,
+:root[data-theme="light"] .photo-modal__panel,
+:root[data-theme="blue"]  .photo-modal__panel {
+  background: var(--bg);
+  border-color: var(--line-2);
+}
+:root[data-theme="light"] .cam-modal__bar,
+:root[data-theme="blue"]  .cam-modal__bar,
+:root[data-theme="light"] .photo-modal__bar,
+:root[data-theme="blue"]  .photo-modal__bar { background: var(--bg-2); }
+
+:root[data-theme="light"] .cam-modal__foot,
+:root[data-theme="blue"]  .cam-modal__foot,
+:root[data-theme="light"] .photo-modal__foot,
+:root[data-theme="blue"]  .photo-modal__foot { background: var(--bg); }
+
+/* ---------- Lightbox theming ---------- */
+:root[data-theme="light"] .lightbox__backdrop { background: rgba(247, 245, 241, 0.94); }
+:root[data-theme="blue"]  .lightbox__backdrop { background: rgba(247, 250, 255, 0.94); }
+
+:root[data-theme="light"] .lightbox__close,
+:root[data-theme="light"] .lightbox__nav,
+:root[data-theme="blue"]  .lightbox__close,
+:root[data-theme="blue"]  .lightbox__nav {
+  background: rgba(255, 255, 255, 0.85);
+  border-color: var(--line-2);
+  color: var(--text);
+}
+:root[data-theme="light"] .lightbox__close:hover,
+:root[data-theme="light"] .lightbox__nav:hover,
+:root[data-theme="blue"]  .lightbox__close:hover,
+:root[data-theme="blue"]  .lightbox__nav:hover {
+  background: var(--text);
+  color: var(--bg);
+  border-color: var(--text);
+}
+:root[data-theme="light"] .lightbox__img,
+:root[data-theme="blue"]  .lightbox__img {
+  box-shadow: 0 40px 80px -20px rgba(0, 0, 0, 0.25);
+}
+
+/* ---------- Mobile tweaks for toggle ---------- */
+@media (max-width: 900px) {
+  .nav__actions { gap: 14px; }
+  .theme-toggle { width: 34px; height: 34px; }
+  .theme-icon { width: 15px; height: 15px; }
+}
+@media (max-width: 480px) {
+  .nav__actions { gap: 10px; }
+  .theme-toggle { width: 32px; height: 32px; }
+  .theme-icon { width: 14px; height: 14px; }
+  .nav__links { gap: 14px; }
+}
